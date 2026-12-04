@@ -18,7 +18,7 @@ type PermissionRegistrar = Registrar<Role>;
 #[model(table = "accounts")]
 #[derive(laravel::auth::Authenticatable)]
 struct Account {
-    pub id: i64,
+    pub id: u64,
     pub email: String,
     #[serde(skip)]
     pub password: laravel::hash::PasswordHash,
@@ -46,8 +46,8 @@ fn application() -> Application {
         .with_config(|config, _| {
             config.cache.add_store("permissions", StoreConfig::Memory);
         })
-        .with_migrations(db::migrations!("tests/migrations"))
-        .with_migrations(db::migrations!("tests/team_migrations"))
+        .with_migrations(test_migrations())
+        .with_migrations(team_test_migrations())
         .refresh_database()
         .create()
 }
@@ -390,7 +390,7 @@ async fn cache_store_selection_and_reset_do_not_touch_the_default_store() -> lar
 // Use an application-owned model and query scope, not an invented default team model.
 #[model(table = "organisations")]
 struct Team {
-    pub id: i64,
+    pub id: u64,
     pub name: String,
     pub active: bool,
 }
@@ -473,3 +473,6 @@ async fn custom_team_queries_preserve_guard_morph_filters_and_unique_membership(
     );
     Ok(())
 }
+
+db::migrations!(fn test_migrations = "tests/migrations");
+db::migrations!(fn team_test_migrations = "tests/team_migrations");

@@ -22,9 +22,7 @@ struct Credentials {
     password: Password,
 }
 
-fn migrations() -> db::Migrations {
-    db::migrations!("tests/custom_migrations")
-}
+db::migrations!(fn migrations = "tests/custom_migrations");
 
 macro_rules! custom_models {
     ($module:ident, $key:ty, $roles:literal, $permissions:literal, $join:literal, $model_roles:literal, $model_permissions:literal, $accounts:literal) => {

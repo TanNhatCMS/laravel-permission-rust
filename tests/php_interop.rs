@@ -23,7 +23,7 @@ fn php(action: &str, database: &Path, teams: bool) {
     print!("{}", String::from_utf8_lossy(&output.stdout));
 }
 
-async fn round_trip<R: RoleModel<Key = i64>>(teams: bool, php_schema: bool) -> laravel::Result<()> {
+async fn round_trip<R: RoleModel<Key = u64>>(teams: bool, php_schema: bool) -> laravel::Result<()> {
     let directory = tempfile::tempdir()?;
     let path = directory.path().join("app.sqlite");
     std::fs::File::create(&path)?;

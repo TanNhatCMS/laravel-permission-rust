@@ -10,8 +10,8 @@ Rust 1.99+ is required by the framework.
 
 ```toml
 [dependencies]
-spatie-laravel-permission = "0.1.2"
-laravel = { package = "laravel-rust", version = ">=0.1.0, <1.0", default-features = false, features = ["database-sqlite"] }
+spatie-laravel-permission = "0.2.0"
+laravel = { package = "laravel-rust", version = ">=0.2.0, <1.0", default-features = false, features = ["database-sqlite"] }
 ```
 
 The package enables only Laravel's backend-neutral `database` feature. Select
@@ -31,7 +31,7 @@ use spatie_permission::{PermissionConfig, Role, service_provider};
 #[model(table = "accounts")]
 #[derive(Authenticatable)]
 pub struct Account {
-    pub id: i64,
+    pub id: u64,
     pub email: String,
     #[serde(skip)]
     pub password: PasswordHash,
@@ -66,7 +66,7 @@ pub async fn up(tx: &mut laravel::db::AnyTransaction<'_>) -> laravel::Result<()>
 }
 ```
 
-Include that directory with Laravel's `db::migrations!` and `.with_migrations(...)`, then run
+Include that directory with Laravel's module-level `db::migrations!(fn name = "path")` and `.with_migrations(...)`, then run
 `migrate`. `migrate` selects the teams-enabled schema from `PermissionConfig`. Use
 `migrate_for::<AppRole>` for application-owned models instead.
 

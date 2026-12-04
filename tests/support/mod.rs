@@ -18,7 +18,7 @@ pub type PermissionRegistrar = Registrar<TeamRole>;
 #[model(table = "accounts")]
 #[derive(Authenticatable)]
 pub struct Account {
-    pub id: i64,
+    pub id: u64,
     pub email: String,
     #[serde(skip)]
     pub password: PasswordHash,
@@ -95,7 +95,7 @@ pub fn application(directory: &TempDir, config: PermissionConfig) -> Application
                 },
             );
         })
-        .with_migrations(laravel::db::migrations!("tests/migrations"))
+        .with_migrations(test_migrations())
         .with_auth(|auth, _| {
             auth.session::<model::Users<Account>>();
         })
@@ -177,3 +177,5 @@ pub async fn account(email: &str, super_admin: bool) -> laravel::Result<Account>
     })
     .await
 }
+
+laravel::db::migrations!(fn test_migrations = "tests/migrations");
