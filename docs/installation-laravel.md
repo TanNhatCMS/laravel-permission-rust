@@ -31,7 +31,7 @@ use spatie_permission::{PermissionConfig, Role, service_provider};
 #[model(table = "accounts")]
 #[derive(Authenticatable)]
 pub struct Account {
-    pub id: i64,
+    pub id: u64,
     pub email: String,
     #[serde(skip)]
     pub password: PasswordHash,

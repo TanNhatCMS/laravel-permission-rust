@@ -12,7 +12,7 @@ model's metadata, while the scope supplies the guard and team.
 ```rust
 use laravel::model::model;
 use spatie_permission::{PermissionRegistrar, Scope, Subject};
-# #[model(table = "accounts")] pub struct Account { pub id: i64, pub email: String }
+# #[model(table = "accounts")] pub struct Account { pub id: u64, pub email: String }
 
 # fn main() -> laravel::Result<()> {
 # tokio::runtime::Builder::new_current_thread().enable_all().build()?.block_on(async {

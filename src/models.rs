@@ -15,6 +15,18 @@ pub trait PermissionKey: ModelKey + Ord {
     fn column<'a>(table: &'a mut Blueprint, name: &str, primary: bool) -> &'a mut ColumnDefinition;
 }
 
+impl PermissionKey for u64 {
+    fn parse(value: &str) -> laravel::Result<Self> {
+        Ok(value.parse()?)
+    }
+    fn column<'a>(table: &'a mut Blueprint, name: &str, primary: bool) -> &'a mut ColumnDefinition {
+        let column = table.big_integer(name).unsigned();
+        if primary {
+            column.auto_increment();
+        }
+        column
+    }
+}
 impl PermissionKey for i64 {
     fn parse(value: &str) -> laravel::Result<Self> {
         Ok(value.parse()?)
@@ -142,7 +154,7 @@ pub trait RoleModel: GrantModel {
 #[model(table = "permissions")]
 pub struct Permission {
     /// Persisted integer key.
-    pub id: i64,
+    pub id: u64,
     /// Ability name within the guard namespace.
     pub name: String,
     /// Authorization namespace, independent of the session guard.
@@ -164,7 +176,7 @@ pub struct Permission {
 #[model(table = "roles")]
 pub struct Role {
     /// Persisted integer key.
-    pub id: i64,
+    pub id: u64,
     /// Role name within the guard and team namespace.
     pub name: String,
     /// Authorization namespace, independent of the session guard.
@@ -194,8 +206,8 @@ impl GrantModel for Role {
 }
 impl RoleModel for Role {
     type Permission = Permission;
-    type ModelKey = i64;
-    type TeamKey = i64;
+    type ModelKey = u64;
+    type TeamKey = u64;
     async fn create_role(name: &str, guard: &str, _team: Option<&str>) -> laravel::Result<Self> {
         create!(Role {
             name,
@@ -212,7 +224,7 @@ impl RoleModel for Role {
 #[model(table = "roles", morph = "role")]
 pub struct TeamRole {
     /// Persisted integer key.
-    pub id: i64,
+    pub id: u64,
     /// Role name within the guard and team namespace.
     pub name: String,
     /// Authorization namespace.
@@ -222,7 +234,7 @@ pub struct TeamRole {
     /// Last update time, nullable in PHP's migration.
     pub updated_at: Option<laravel::time::Timestamp>,
     /// `NULL` denotes a global role, usable in any team.
-    pub team_id: Option<i64>,
+    pub team_id: Option<u64>,
     /// Native relation to this role's permissions.
     #[belongs_to_many(
         table = "role_has_permissions",
@@ -244,14 +256,14 @@ impl GrantModel for TeamRole {
 }
 impl RoleModel for TeamRole {
     type Permission = Permission;
-    type ModelKey = i64;
-    type TeamKey = i64;
+    type ModelKey = u64;
+    type TeamKey = u64;
     const TEAM: Option<&'static str> = Some("team_id");
     fn team_id(&self) -> Option<String> {
         self.team_id.map(|id| id.to_string())
     }
     async fn create_role(name: &str, guard: &str, team: Option<&str>) -> laravel::Result<Self> {
-        let team_id = team.map(str::parse::<i64>).transpose()?;
+        let team_id = team.map(str::parse::<u64>).transpose()?;
         create!(TeamRole {
             name,
             guard_name: guard,
@@ -291,7 +303,7 @@ impl PermissionModel for Permission {
 
 /// Strings are names; typed keys use `Id`. Model arguments are reloaded before use.
 #[derive(Debug, Clone)]
-pub enum Identifier<K = i64> {
+pub enum Identifier<K = u64> {
     /// A name, even when the string contains only digits.
     Name(String),
     /// A typed primary key.
@@ -322,7 +334,12 @@ impl<K> From<String> for Identifier<K> {
         Self::Name(value)
     }
 }
-impl From<i64> for Identifier {
+impl From<u64> for Identifier {
+    fn from(value: u64) -> Self {
+        Self::Id(value)
+    }
+}
+impl From<i64> for Identifier<i64> {
     fn from(value: i64) -> Self {
         Self::Id(value)
     }

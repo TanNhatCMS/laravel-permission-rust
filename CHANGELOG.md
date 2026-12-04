@@ -2,7 +2,7 @@
 
 ## 0.2.0
 
-- Require `laravel-rust >=0.2.0`. Test migrations use the module-level `migrations!(fn ...)` macro that framework 0.2 requires. No public API change.
+- Require `laravel-rust >=0.2.0`. Test migrations use the module-level `migrations!(fn ...)` macro that framework 0.2 requires. Switch the default `Role`, `TeamRole` and `Permission` keys, `ModelKey`, `TeamKey`, `Identifier` and event key defaults from `i64` to `u64` to match Laravel Rust 0.2 unsigned model IDs. `i64` remains a supported `PermissionKey`; `From<i64>` now targets `Identifier<i64>`.
 
 ## 0.1.2
 

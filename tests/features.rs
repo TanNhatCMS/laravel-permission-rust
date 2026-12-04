@@ -18,7 +18,7 @@ type PermissionRegistrar = Registrar<Role>;
 #[model(table = "accounts")]
 #[derive(laravel::auth::Authenticatable)]
 struct Account {
-    pub id: i64,
+    pub id: u64,
     pub email: String,
     #[serde(skip)]
     pub password: laravel::hash::PasswordHash,
@@ -390,7 +390,7 @@ async fn cache_store_selection_and_reset_do_not_touch_the_default_store() -> lar
 // Use an application-owned model and query scope, not an invented default team model.
 #[model(table = "organisations")]
 struct Team {
-    pub id: i64,
+    pub id: u64,
     pub name: String,
     pub active: bool,
 }

@@ -13,7 +13,7 @@ This route example compiles with the same account model as the installation page
 use laravel::{Application, auth::{Authenticatable, Authenticate, RememberToken}, hash::PasswordHash, model::model};
 use spatie_permission::{MiddlewareKind, PermissionMiddleware, PermissionRegistrar};
 # #[model(table = "accounts")] #[derive(Authenticatable)]
-# pub struct Account { pub id: i64, pub email: String, #[serde(skip)] pub password: PasswordHash, #[serde(skip)] pub remember_token: Option<RememberToken> }
+# pub struct Account { pub id: u64, pub email: String, #[serde(skip)] pub password: PasswordHash, #[serde(skip)] pub remember_token: Option<RememberToken> }
 
 Application::configure().with_routing(|routing, _| {
     routing.web(|route| {
@@ -41,7 +41,7 @@ Integrate permission checks in a typed policy method and let Laravel enforce its
 use laravel::{auth::{Authenticatable, RememberToken, policy}, hash::PasswordHash, http::Request, model::model};
 use spatie_permission::PermissionRegistrar;
 # #[model(table = "accounts")] #[derive(Authenticatable)]
-# pub struct Account { pub id: i64, pub email: String, #[serde(skip)] pub password: PasswordHash, #[serde(skip)] pub remember_token: Option<RememberToken>, pub super_admin: bool }
+# pub struct Account { pub id: u64, pub email: String, #[serde(skip)] pub password: PasswordHash, #[serde(skip)] pub remember_token: Option<RememberToken>, pub super_admin: bool }
 
 pub struct ArticlePolicy;
 

@@ -18,7 +18,7 @@ pub type PermissionRegistrar = Registrar<TeamRole>;
 #[model(table = "accounts")]
 #[derive(Authenticatable)]
 pub struct Account {
-    pub id: i64,
+    pub id: u64,
     pub email: String,
     #[serde(skip)]
     pub password: PasswordHash,
