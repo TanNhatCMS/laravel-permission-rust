@@ -46,8 +46,8 @@ fn application() -> Application {
         .with_config(|config, _| {
             config.cache.add_store("permissions", StoreConfig::Memory);
         })
-        .with_migrations(db::migrations!("tests/migrations"))
-        .with_migrations(db::migrations!("tests/team_migrations"))
+        .with_migrations(test_migrations())
+        .with_migrations(team_test_migrations())
         .refresh_database()
         .create()
 }
@@ -473,3 +473,6 @@ async fn custom_team_queries_preserve_guard_morph_filters_and_unique_membership(
     );
     Ok(())
 }
+
+db::migrations!(fn test_migrations = "tests/migrations");
+db::migrations!(fn team_test_migrations = "tests/team_migrations");

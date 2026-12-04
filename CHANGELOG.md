@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Require `laravel-rust >=0.2.0`. Test migrations use the module-level `migrations!(fn ...)` macro that framework 0.2 requires. No public API change.
+
 ## 0.1.2
 
 - Read and write PHP laravel-permission's schema, including guardless pivots, optional team columns and NULL global roles. Existing PHP tables can be shared without conversion.
